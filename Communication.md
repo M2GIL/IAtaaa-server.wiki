@@ -6,7 +6,7 @@
   * Entrée : {“token”: token}
   * Retour : {“token”: token, “status”:  “busy” | “available” }
   * Erreur : 
-    ** 401 -> error = “invalid token”
+     ** 401 -> error = “invalid token”
     ** 406 -> error = “invalid argument”
   * Objectif : Demande de l'état d'une IA	
 
