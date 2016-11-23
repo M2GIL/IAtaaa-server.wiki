@@ -27,8 +27,7 @@
 	        406 -> error = “invalid argument”
       Objectif : Demande de jouer un coup sur un plateau donnée sur une partie.
 
-
-BOARD: char[50] avec ‘\0’ empty square, ‘\1’ white pawn, ‘\2’ white queen, ‘\3’ black pawn, ‘\4’ black queen, Les cases sont numérotées BOARD[i - 1] = case i, avec les cases numérotés ainsi : https://images-ext-1.discordapp.net/eyJ1cmwiOiJodHRwczovL3B1dS5zaC9zc2lZSC81NTRmYmExNGI2LnBuZyJ9.3Ap4_aXtURs9bJD2Is-0FkylUdI
+      BOARD: char[50] avec ‘\0’ empty square, ‘\1’ white pawn, ‘\2’ white queen, ‘\3’ black pawn, ‘\4’ black queen, Les cases sont numérotées BOARD[i - 1] = case i, avec les cases numérotés ainsi : https://images-ext-1.discordapp.net/eyJ1cmwiOiJodHRwczovL3B1dS5zaC9zc2lZSC81NTRmYmExNGI2LnBuZyJ9.3Ap4_aXtURs9bJD2Is-0FkylUdI
 
 
     4. Fin de partie gagnante : POST /ai/games/win/:game_id
