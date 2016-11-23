@@ -6,8 +6,8 @@
   * Entrée : {“token”: token}
   * Retour : {“token”: token, “status”:  “busy” | “available” }
   * Erreur : 
-     ** 401 -> error = “invalid token”
-    ** 406 -> error = “invalid argument”
+    * 401 -> error = “invalid token”
+    * 406 -> error = “invalid argument”
   * Objectif : Demande de l'état d'une IA	
 
 
@@ -15,8 +15,8 @@
   * Entrée : {“token”:token, “difficulty”: “easy” | “medium” | “hard”, player : “J1” | “J2”}
   * Retour : token + game_id + status
   * Erreur : 
-    ** 401 -> error = “token invalide”
-    ** 406 -> error = “invalid argument”
+    * 401 -> error = “token invalide”
+    * 406 -> error = “invalid argument”
   * Objectif : Prévenir les IA qu’une partie va commencer les concernant.
 
 
