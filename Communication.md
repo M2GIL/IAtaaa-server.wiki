@@ -46,7 +46,7 @@
       Objectif: Annoncer la fin de partie avec code explicatif pour gérer les parties avortées et les parties standards.
 
 
-  2. Interface plateforme : IA -> Plateforme
+2. Interface plateforme : IA -> Plateforme
 
 
 	   1. Requête de connexion : POST /ai/subscribes/:ai_name
