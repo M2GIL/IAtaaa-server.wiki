@@ -11,7 +11,7 @@
   * Objectif : Demande de l'état d'une IA	
 
 
-2. Début de partie : POST /ai/games/start/:game_id
+2. Début de partie : POST /ai/games/start/
   * Entrée : {“token”:token, “difficulty”: “easy” | “medium” | “hard”, player : “J1” | “J2”}
   * Retour : token + game_id + status
   * Erreur : 
