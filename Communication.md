@@ -1,4 +1,6 @@
 # Communication
+La communication entre la plateforme et les IAs se fait en REST avec du JSON.
+Ce document a pour objectif ce qui est attendu comme requêtes et contenu pour ces communications.
 
 ## Communication avec les IA
 
@@ -89,4 +91,4 @@ BOARD {
 
 ## Communication avec la couche présentation
 
-La communication avec la couche présentation se fera à l'aide de Web Socket.
+La communication avec la couche présentation se fera à l'aide de Web Socket et REST.
