@@ -8,7 +8,7 @@ Les différentes possibilités de données sont indiqués ainsi :
 enum JOUEUR {
 	"J1", // joueur 1, blanc
 	"J2", // joueur 2, noir
-        "DRAW" // aucun des joueurs
+  "DRAW" // aucun des joueurs
 }
 enum Cases d'un tableau {
 	EMPTY, // '\0'
@@ -23,24 +23,24 @@ enum DIFFICULTE {
 	"hard"; 
 }
 enum CODE ENDGAME {
-        "timeout",
-        "surrender",
-        "classical"
+  "timeout",
+  "surrender",
+  "classical"
 }
 enum STATUS {
-        "busy",
-        "available"
+  "busy",
+  "available"
 }
 BOARD {
-        char[50]
-        (http://www.ffjd.fr/images/notation/vueblancs.gif) avec pour code l'enum cases de tableau.
+  char[50]
+  (http://www.ffjd.fr/images/notation/vueblancs.gif) avec pour code l'enum cases de tableau.
 }
 ```
 
 ### Interface IA : Plateforme -> IA
 1. Requête de status : POST /ai/status
   * Entrée : {“token”: token}
-  * Retour : {“token”: token, “status”:  “busy” | “available” }
+  * Retour : {“token”: token, “status”:  STATUS }
   * Erreur : 
     * 401 -> error = “invalid token”
     * 400 -> error = “invalid argument”
@@ -48,8 +48,8 @@ BOARD {
 
 
 2. Début de partie : POST /ai/games/start/
-  * Entrée : {“token”:token, “difficulty”: “easy” | “medium” | “hard”, player : “J1” | “J2”}
-  * Retour : token + game_id + status
+  * Entrée : {“token”:token, “difficulty”: DIFFICULTY, player : JOUEUR}
+  * Retour : {“token”: token, “status”:  STATUS, "game_id": token de partie  }
   * Erreur : 
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
@@ -70,7 +70,7 @@ BOARD {
   * Retour : {“token” : token,  “status”:  STATUS }
   * Erreur : 
     * 401 -> error = “token invalide”
-    * 406 -> error = “invalid argument”
+    * 400 -> error = “invalid argument”
   * Objectif: Annoncer la fin de partie avec code explicatif pour gérer les parties avortées et les parties standards.
 
 
@@ -85,7 +85,6 @@ BOARD {
   * Entrée : 
   * Retour : {“status”:  STATUS }
   * Erreur : 
-    * 418 Suis-je un dauphin? Non une théière!
 
 
 ## Communication avec la couche présentation
