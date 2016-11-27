@@ -6,21 +6,21 @@ Les différentes possibilités de données sont indiqués ainsi :
 
 ```
 enum JOUEUR {
-	"J1", // joueur 1, blanc
-	"J2", // joueur 2, noir
+  "J1", // joueur 1, blanc
+  "J2", // joueur 2, noir
   "DRAW" // aucun des joueurs
 }
 enum Cases d'un tableau {
-	EMPTY, // '\0'
-	BLACK_PAWN, // '\1'
-	BLACK_DRAUGHT, // '\2'
-	WHITE_PAWN, // '\3'
-	WHITE_DRAUGHT; // '\4'
+  EMPTY, // '\0'
+  BLACK_PAWN, // '\1'
+  BLACK_DRAUGHT, // '\2'
+  WHITE_PAWN, // '\3'
+  WHITE_DRAUGHT; // '\4'
 }
 enum DIFFICULTE {
-	"easy",
-	"medium",
-	"hard"; 
+  "easy",
+  "medium",
+  "hard";
 }
 enum CODE ENDGAME {
   "timeout",
@@ -41,16 +41,16 @@ BOARD {
 1. Requête de status : POST /ai/status
   * Entrée : {“token”: token}
   * Retour : {“token”: token, “status”:  STATUS }
-  * Erreur : 
+  * Erreur :
     * 401 -> error = “invalid token”
     * 400 -> error = “invalid argument”
-  * Objectif : Demande de l'état d'une IA	
+  * Objectif : Demande de l'état d'une IA  
 
 
 2. Début de partie : POST /ai/games/start/
   * Entrée : {“token”:token, “difficulty”: DIFFICULTY, player : JOUEUR}
   * Retour : {“token”: token, “status”:  STATUS, "game_id": token de partie  }
-  * Erreur : 
+  * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Prévenir les IA qu’une partie va commencer les concernant.
@@ -59,7 +59,7 @@ BOARD {
 3. Demande de coup : POST /ai/games/play/:game_id
   * Entrée : {“token”:token, “difficulty”: DIFFICULTE, player : JOUEUR, ‘board”: BOARD}
   * Retour : {“token”:token, “difficulty”: DIFFICULTE, player : JOUEUR, ‘board”: BOARD (avec le coup joué)}
-  * Erreur : 
+  * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Demande de jouer un coup sur un plateau donnée sur une partie.
@@ -68,7 +68,7 @@ BOARD {
 4. Fin de partie gagnante : POST /ai/games/end/:game_id
   * Entrée : {“token”:token, “winner” : JOUEUR, “code” : CODE ENDGAME}
   * Retour : {“token” : token,  “status”:  STATUS }
-  * Erreur : 
+  * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif: Annoncer la fin de partie avec code explicatif pour gérer les parties avortées et les parties standards.
@@ -78,16 +78,15 @@ BOARD {
 1. Requête de connexion : POST /ai/subscribes/:ai_name
   * Entrée : {“account_token” : token}
   * Retour : {“token”: token}
-  * Erreur: 
+  * Erreur:
     * 401 -> error = “account_token invalide”
 
 2. Requête de status : POST /status
-  * Entrée : 
+  * Entrée :
   * Retour : {“status”:  STATUS }
-  * Erreur : 
+  * Erreur :
 
 
 ## Communication avec la couche présentation
 
-La communication avec la couche présentation se fera à l'aide de Web Socket. 
-
+La communication avec la couche présentation se fera à l'aide de Web Socket.
