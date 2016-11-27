@@ -66,3 +66,63 @@
 ## Communication avec la couche présentation
 
 La communication avec la couche présentation se fera à l'aide de Web Socket. 
+
+## Communication IA - Plateforme
+
+Description de la communication entre une IA et la plateforme.
+Le corps des requêtes HTTP sera au format JSON.
+Merci de vous conformer aux normes suivantes.
+
+---
+
+
+Format du JSON
+-
+
+Le JSON contiendra :
+
+- la couleur du pion à jouer sous forme de booléen;
+- une chaine de caractères représentant l'état du damier;
+- une valeur représentant le niveau de l'IA.
+
+```
+{
+	"color": "0",
+	"board": "11111111111111111111000000000033333333333333333333",
+	"difficulty" = "2"
+}
+```
+
+Vous devrez être en mesure de le lire grâce aux positions des éléments dans les énumérations suivantes :
+
+- la couleur sera représentée par un booléen :
+```
+public enum Color {
+	WHITE, // 0
+	BLACK; // 1
+}
+```
+
+- la chaine de caractères sera composée de 50 chiffres allant de 0 à 4 comme suit :
+```
+public enum CheckerboardBoxes {
+	EMPTY, // 0
+	BLACK_PAWN, // 1
+	BLACK_DRAUGHT, // 2
+	WHITE_PAWN, // 3
+	WHITE_DRAUGHT; // 4
+}
+```
+
+Il faudra positionner les pions du damier comme sur l'image ci-dessous, de haut en bas et de gauche vers la droite. Prenons l'exemple de la configuration d'origine du damier pour être cohérent avec la chaine de caractères contenue dans le JSON :
+
+![Exemple de damier avec les positions initiales](http://www.ffjd.fr/images/notation/vueblancs.gif)
+
+- la difficulté sera représentée par un entier :
+```
+public enum Difficulty {
+	BEGINNER, // 0
+	MEDIUM, // 1
+	CONFIRMED; // 2
+}
+```
