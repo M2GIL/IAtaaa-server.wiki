@@ -10,7 +10,6 @@ enum JOUEUR {
 	"J2", // joueur 2, noir
         "DRAW" // aucun des joueurs
 }
-```
 enum Cases d'un tableau {
 	EMPTY, // '\0'
 	BLACK_PAWN, // '\1'
@@ -18,24 +17,20 @@ enum Cases d'un tableau {
 	WHITE_PAWN, // '\3'
 	WHITE_DRAUGHT; // '\4'
 }
-```
 enum DIFFICULTE {
 	"easy",
 	"medium",
 	"hard"; 
 }
-```
 enum CODE ENDGAME {
         "timeout",
         "surrender",
         "classical"
 }
-```
 enum STATUS {
         "busy",
         "available"
 }
-```
 BOARD {
         char[50]
         (http://www.ffjd.fr/images/notation/vueblancs.gif) avec pour code l'enum cases de tableau.
