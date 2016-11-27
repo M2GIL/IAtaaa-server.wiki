@@ -78,21 +78,16 @@ enum CODE ENDGAME {
         "surrender",
         "classical"
 }
-
+```
 enum STATUS {
         "busy",
         "available"
 }
-
+```
 BOARD {
         char[50]
         (http://www.ffjd.fr/images/notation/vueblancs.gif) avec pour code l'enum cases de tableau.
 }
-Il faudra positionner les pions du damier comme sur l'image ci-dessous, de haut en bas et de gauche vers la droite. Prenons l'exemple de la configuration d'origine du damier pour être cohérent avec la chaine de caractères contenue dans le JSON :
-
-![Exemple de damier avec les positions initiales](http://www.ffjd.fr/images/notation/vueblancs.gif)
-
-- la difficulté sera représentée par un entier :
 ```
 
 ## Communication avec la couche présentation
