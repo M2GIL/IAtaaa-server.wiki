@@ -7,31 +7,31 @@ Ce document a pour objectif ce qui est attendu comme requêtes et contenu pour c
 Les différentes possibilités de données sont indiqués ainsi :
 
 ```
-enum JOUEUR {
+enum Player {
   "J1", // joueur 1, blanc
   "J2", // joueur 2, noir
   "DRAW" // aucun des joueurs
 }
-enum Cases d'un tableau {
+enum Cases {
   EMPTY, // '\0'
   BLACK_PAWN, // '\1'
   BLACK_DRAUGHT, // '\2'
   WHITE_PAWN, // '\3'
   WHITE_DRAUGHT; // '\4'
 }
-enum DIFFICULTE {
-  "easy",
-  "medium",
-  "hard";
+enum Difficulty {
+  "EASY",
+  "MEDIUM",
+  "HARD";
 }
 enum CODE ENDGAME {
-  "timeout",
-  "surrender",
-  "classical"
+  "TIMEOUT",
+  "SURRENDER",
+  "CLASSICAL"
 }
 enum STATUS {
-  "busy",
-  "available"
+  "BUSY",
+  "AVAILABLE"
 }
 BOARD {
   char[50]
@@ -90,5 +90,51 @@ BOARD {
 
 
 ## Communication avec la couche présentation
-
 La communication avec la couche présentation se fera à l'aide de Web Socket et REST.
+
+### Classes
+enum PlayerType {
+IA, HUMAN;
+}
+
+enum StatusResponse {
+OK, ERROR; // A compléter
+}
+
+class Player {
+type : PlayerType;
+name : String;
+ip : String;
+port : Integer;
+difficulty : Difficulty;
+}
+
+Voici un exemple de fichier JSON représentant un joueur : 
+{
+	"type":"IA",
+	"name":"ia1",
+	"ip":"156.123.456.789",
+	"port":8080,
+	"difficulty":"MEDIUM"
+}
+
+class Game {
+gameID : String
+String[] : players
+}
+
+Voici un exemple de fichier JSON représentant une partie à créer : 
+{
+	"gameID":"gameOne",
+	"players":[{"ia1","ia2"}]
+}
+
+
+### Interface plateforme : Frontend -> Plateforme
+1. Inscrire un joueur : POST api/games/player/subscribe
+  * Entrée : {“player” : Player}
+  * Retour : {“statusResponse”: StatusResponse}
+
+2. Créer une partie : POST api/games/create
+  * Entrée : {“game” : Game}
+  * Retour : {“statusResponse”: StatusResponse}
