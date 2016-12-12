@@ -13,10 +13,10 @@ enum Player {
   "DRAW" // aucun des joueurs
 }
 enum Cases {
-  EMPTY, // '\0'
-  BLACK_PAWN, // '\1'
+  EMPTY,         // '\0'
+  BLACK_PAWN,    // '\1'
   BLACK_DRAUGHT, // '\2'
-  WHITE_PAWN, // '\3'
+  WHITE_PAWN,    // '\3'
   WHITE_DRAUGHT; // '\4'
 }
 enum Difficulty {
