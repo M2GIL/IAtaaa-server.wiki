@@ -93,20 +93,21 @@ BOARD {
 La communication avec la couche présentation se fera à l'aide de Web Socket et REST.
 
 ### Classes
+```
 enum PlayerType {
-IA, HUMAN;
+	IA, HUMAN;
 }
 
 enum StatusResponse {
-OK, ERROR; // A compléter
+	OK, ERROR; // A compléter
 }
 
 class Player {
-type : PlayerType;
-name : String;
-ip : String;
-port : Integer;
-difficulty : Difficulty;
+	type : PlayerType;
+	name : String;
+	ip : String;
+	port : Integer;
+	difficulty : Difficulty;
 }
 
 Voici un exemple de fichier JSON représentant un joueur : 
@@ -119,8 +120,8 @@ Voici un exemple de fichier JSON représentant un joueur :
 }
 
 class Game {
-gameID : String
-String[] : players
+	gameID : String
+	String[] : players
 }
 
 Voici un exemple de fichier JSON représentant une partie à créer : 
@@ -128,7 +129,7 @@ Voici un exemple de fichier JSON représentant une partie à créer :
 	"gameID":"gameOne",
 	"players":[{"ia1","ia2"}]
 }
-
+```
 
 ### Interface plateforme : Frontend -> Plateforme
 1. Inscrire un joueur : POST api/games/player/subscribe
