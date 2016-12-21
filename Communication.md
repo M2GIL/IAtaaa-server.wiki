@@ -99,7 +99,14 @@ enum PlayerType {
 }
 
 enum StatusResponse {
-	OK, ERROR; // A compléter
+	 OK, 
+         ERROR, 
+         INVALIDE_ARGUMENT, 
+         BAD_IP, 
+         PLAYERS_NO_FOUND, 
+         NAME_PLAYER_NOT_AVAILABLE, 
+         NAME_GAME_NOT_AVAILABLE,
+         BUSY_IA;
 }
 
 class Response<T> {
@@ -139,20 +146,57 @@ Voici un exemple de fichier JSON représentant une partie à créer :
 ### Interface plateforme : Frontend -> Plateforme
 1. Inscrire un joueur : POST api/player
   * Entrée : {“player” : Player}
-  * Retour : {“response“ : Response<String>} : Renvoit le token du joueur.
-
+  * Retour : Response<String> : Renvoit le token du joueur.
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
+```
+Exemple de retour possible: 
+{
+  "content": "TUNMJPTTODCTJKRCBEJZ",
+  "status": "OK"
+}
+```
 2. Retourne la liste des noms des joueurs : GET api/players
   * Entrée : Aucune
-  * Retour : {“response“ : Response<List<String>>} 
-
+  * Retour : Response<List<String>>
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
+```
+Exemple de retour possible: 
+{
+  "content": [
+    "ia1",
+    "ia2"
+  ],
+  "status": "OK"
+}
+```
 3. Créer une partie : POST api/game
   * Entrée : {“game” : Game}
-  * Retour : {“response“ : Response<List<String>>} : Retourne game si la partie est bien créé.
-
+  * Retour : Response<List<String>> : Retourne game si la partie est bien créé.
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
+```
+Exemple de retour: 
+{
+  "content": {
+    "gameID": "gameOne",
+    "players": [
+      "ia1",
+      "ia2"
+    ]
+  },
+  "status": "BUSY_IA"
+}
+```
 4. Retourne le nom de toutes les parties : GET api/games
   * Entrée : Aucune
-  * Retour : {“response“ : Response<Set<String>>}  
+  * Retour : Response<Set<String>> 
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
 
 5. Retourne le plateau d'une partie : GET api/game/{gameID}
   * Entrée : gameID : String
-  * Retour : board : {“response“ : Response<Board>} 
+  * Retour : board : Response<Board>
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
