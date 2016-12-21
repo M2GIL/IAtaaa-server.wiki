@@ -134,10 +134,10 @@ Voici un exemple de fichier JSON représentant une partie à créer :
 ### Interface plateforme : Frontend -> Plateforme
 1. Inscrire un joueur : POST api/player
   * Entrée : {“player” : Player}
-  * Retour : {“statusResponse”: StatusResponse}
+  * Retour : token : String
 
 2. Retourne la liste des noms des joueurs : GET api/players
-  * Entrée : 
+  * Entrée : Aucune
   * Retour : players : List<String>
 
 3. Créer une partie : POST api/game
@@ -145,7 +145,7 @@ Voici un exemple de fichier JSON représentant une partie à créer :
   * Retour : {“statusResponse”: StatusResponse}
 
 4. Retourne le nom de toutes les parties : GET api/games
-  * Entrée : 
+  * Entrée : Aucune
   * Retour : Set<String>
 
 5. Retourne le plateau d'une partie : GET api/game/{gameID}
