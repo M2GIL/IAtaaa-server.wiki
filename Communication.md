@@ -122,25 +122,11 @@ class Player {
 	difficulty : Difficulty;
 }
 
-Voici un exemple de fichier JSON représentant un joueur : 
-{
-	"type":"IA",
-	"name":"ia1",
-	"ip":"156.123.456.789",
-	"port":8080,
-	"difficulty":"MEDIUM"
-}
-
 class Game {
 	gameID : String
 	String[] : players
 }
 
-Voici un exemple de fichier JSON représentant une partie à créer : 
-{
-	"gameID":"gameOne",
-	"players":[{"ia1","ia2"}]
-}
 ```
 
 ### Interface plateforme : Frontend -> Plateforme
@@ -150,6 +136,15 @@ Voici un exemple de fichier JSON représentant une partie à créer :
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 ```
+Exemple d'entrée possible: 
+{
+	"type":"IA",
+	"name":"ia2",
+	"ip":"127.0.0.1",
+	"port":8080,
+	"difficulty":"MEDIUM"
+}
+
 Exemple de retour possible: 
 {
   "content": "TUNMJPTTODCTJKRCBEJZ",
@@ -177,6 +172,16 @@ Exemple de retour possible:
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 ```
+Exemple d'entrée possible: 
+{
+	"gameID":"gameOne",
+	"players":
+	[
+	  "ia1",
+	  "ia2"
+	]
+}
+
 Exemple de retour: 
 {
   "content": {
