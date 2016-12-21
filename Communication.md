@@ -24,7 +24,7 @@ enum Difficulty {
   "MEDIUM",
   "HARD";
 }
-enum CODE ENDGAME {
+enum CodeEndGame {
   "TIMEOUT",
   "SURRENDER",
   "CLASSICAL"
@@ -41,8 +41,8 @@ BOARD {
 
 ### Interface IA : Plateforme -> IA
 1. Requête de status : POST /ai/status
-  * Entrée : {“token”: token}
-  * Retour : {“token”: token, “status”:  STATUS }
+  * Entrée : {“token”: Token}
+  * Retour : {“token”: Token, “status”:  Status }
   * Erreur :
     * 401 -> error = “invalid token”
     * 400 -> error = “invalid argument”
@@ -50,26 +50,26 @@ BOARD {
 
 
 2. Début de partie : POST /ai/games/start/
-  * Entrée : {“token”:token, “difficulty”: DIFFICULTY, player : JOUEUR}
-  * Retour : {“token”: token, “status”:  STATUS, "game_id": token de partie  }
+  * Entrée : {“token”:token, “difficulty”: Difficulty, player : Player}
+  * Retour : {“token”: token, “status”:  Status, "game_id": Token de partie  }
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Prévenir les IA qu’une partie va commencer les concernant.
 
 
-3. Demande de coup : POST /ai/games/play/:game_id
-  * Entrée : {“token”:token, “difficulty”: DIFFICULTE, player : JOUEUR, ‘board”: BOARD}
-  * Retour : {“token”:token, “difficulty”: DIFFICULTE, player : JOUEUR, ‘board”: BOARD (avec le coup joué)}
+3. Demande de coup : POST /ai/games/play/{game_id}
+  * Entrée : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board}
+  * Retour : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board (avec le coup joué)}
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Demande de jouer un coup sur un plateau donnée sur une partie.
 
 
-4. Fin de partie gagnante : POST /ai/games/end/:game_id
-  * Entrée : {“token”:token, “winner” : JOUEUR, “code” : CODE ENDGAME}
-  * Retour : {“token” : token,  “status”:  STATUS }
+4. Fin de partie gagnante : POST /ai/games/end/{game_id}
+  * Entrée : {“token”:Token, “winner” : Player, “code” : CodeEndGame}
+  * Retour : {“token” : Token,  “status”:  Status }
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
@@ -77,15 +77,15 @@ BOARD {
 
 
 ### Interface plateforme : IA -> Plateforme
-1. Requête de connexion : POST /ai/subscribes/:ai_name
-  * Entrée : {“account_token” : token}
-  * Retour : {“token”: token}
+1. Requête de connexion : POST /ai/subscribes/{ai_name}
+  * Entrée : {“account_token” : Token}
+  * Retour : {“token”: Token}
   * Erreur:
     * 401 -> error = “account_token invalide”
 
 2. Requête de status : POST /status
   * Entrée :
-  * Retour : {“status”:  STATUS }
+  * Retour : {“status”:  Status }
   * Erreur :
 
 
@@ -100,6 +100,11 @@ enum PlayerType {
 
 enum StatusResponse {
 	OK, ERROR; // A compléter
+}
+
+class Response<T> {
+        content : T
+        status : StatusResponse
 }
 
 class Player {
@@ -134,20 +139,20 @@ Voici un exemple de fichier JSON représentant une partie à créer :
 ### Interface plateforme : Frontend -> Plateforme
 1. Inscrire un joueur : POST api/player
   * Entrée : {“player” : Player}
-  * Retour : token : String
+  * Retour : {“response“ : Response<String>} : Renvoit le token du joueur.
 
 2. Retourne la liste des noms des joueurs : GET api/players
   * Entrée : Aucune
-  * Retour : players : List<String>
+  * Retour : {“response“ : Response<List<String>>} 
 
 3. Créer une partie : POST api/game
   * Entrée : {“game” : Game}
-  * Retour : {“statusResponse”: StatusResponse}
+  * Retour : {“response“ : Response<List<String>>} : Retourne game si la partie est bien créé.
 
 4. Retourne le nom de toutes les parties : GET api/games
   * Entrée : Aucune
-  * Retour : Set<String>
+  * Retour : {“response“ : Response<Set<String>>}  
 
 5. Retourne le plateau d'une partie : GET api/game/{gameID}
   * Entrée : gameID : String
-  * Retour : board : Board
+  * Retour : board : {“response“ : Response<Board>} 
