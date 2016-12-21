@@ -40,7 +40,7 @@ BOARD {
 ```
 
 ### Interface IA : Plateforme -> IA
-1. Requête de status : POST /ai/status
+1. Requête de status : **POST /ai/status**
   * Entrée : {“token”: Token}
   * Retour : {“token”: Token, “status”:  Status }
   * Erreur :
@@ -49,7 +49,7 @@ BOARD {
   * Objectif : Demande de l'état d'une IA  
 
 
-2. Début de partie : POST /ai/games/start/
+2. Début de partie : **POST /ai/games/start/**
   * Entrée : {“token”:token, “difficulty”: Difficulty, player : Player}
   * Retour : {“token”: token, “status”:  Status, "game_id": Token de partie  }
   * Erreur :
@@ -58,7 +58,7 @@ BOARD {
   * Objectif : Prévenir les IA qu’une partie va commencer les concernant.
 
 
-3. Demande de coup : POST /ai/games/play/{game_id}
+3. Demande de coup : **POST /ai/games/play/{game_id}**
   * Entrée : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board}
   * Retour : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board (avec le coup joué)}
   * Erreur :
@@ -67,7 +67,7 @@ BOARD {
   * Objectif : Demande de jouer un coup sur un plateau donnée sur une partie.
 
 
-4. Fin de partie gagnante : POST /ai/games/end/{game_id}
+4. Fin de partie gagnante : **POST /ai/games/end/{game_id}**
   * Entrée : {“token”:Token, “winner” : Player, “code” : CodeEndGame}
   * Retour : {“token” : Token,  “status”:  Status }
   * Erreur :
@@ -77,7 +77,7 @@ BOARD {
 
 
 ### Interface plateforme : IA -> Plateforme
-1. Requête de connexion : POST /ai/subscribes/{ai_name}
+1. Requête de connexion : **POST /ai/subscribes/{ai_name}**
   * Entrée : {“account_token” : Token}
   * Retour : {“token”: Token}
   * Erreur:
@@ -130,7 +130,7 @@ class Game {
 ```
 
 ### Interface plateforme : Frontend -> Plateforme
-1. Inscrire un joueur : POST api/player
+1 . Inscrire un joueur : **POST api/player**
   * Entrée : {“player” : Player}
   * Retour : Response<String> : Renvoit le token du joueur.
   * Erreur:
@@ -151,7 +151,7 @@ Exemple de retour possible:
   "status": "OK"
 }
 ```
-2. Retourne la liste des noms des joueurs : GET api/players
+2 . Retourne la liste des noms des joueurs : **GET api/players**
   * Entrée : Aucune
   * Retour : Response<List<String>>
   * Erreur:
@@ -166,7 +166,7 @@ Exemple de retour possible:
   "status": "OK"
 }
 ```
-3. Créer une partie : POST api/game
+3 . Créer une partie : **POST api/game**
   * Entrée : {“game” : Game}
   * Retour : Response<List<String>> : Retourne game si la partie est bien créé.
   * Erreur:
@@ -194,13 +194,13 @@ Exemple de retour:
   "status": "BUSY_IA"
 }
 ```
-4. Retourne le nom de toutes les parties : GET api/games
+4 . Retourne le nom de toutes les parties : **GET api/games**
   * Entrée : Aucune
   * Retour : Response<Set<String>> 
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 
-5. Retourne le plateau d'une partie : GET api/game/{gameID}
+5 . Retourne le plateau d'une partie : **GET api/game/{gameID}**
   * Entrée : gameID : String
   * Retour : board : Response<Board>
   * Erreur:
