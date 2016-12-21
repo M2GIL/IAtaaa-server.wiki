@@ -182,7 +182,7 @@ Exemple d'entrée possible:
 	]
 }
 
-Exemple de retour: 
+Exemple de retour possible: 
 {
   "content": {
     "gameID": "gameOne",
