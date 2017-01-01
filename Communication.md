@@ -41,8 +41,8 @@ BOARD {
 
 ### Interface IA : Plateforme -> IA
 1. Requête de status : **POST /ai/status**
-  * Entrée : {“token”: Token}
-  * Retour : {“token”: Token, “status”:  Status }
+  * Entrée : {“token”: String}
+  * Retour : {“token”: String, “status”:  Status }
   * Erreur :
     * 401 -> error = “invalid token”
     * 400 -> error = “invalid argument”
@@ -50,8 +50,8 @@ BOARD {
 
 
 2. Début de partie : **POST /ai/games/start/**
-  * Entrée : {“token”:token, “difficulty”: Difficulty, player : Player}
-  * Retour : {“token”: token, “status”:  Status, "game_id": Token de partie  }
+  * Entrée : {“token”:String, “difficulty”: Difficulty, player : Player}
+  * Retour : {“token”: String, “status”:  Status, "game_id": String (Token de partie)  }
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
@@ -59,8 +59,8 @@ BOARD {
 
 
 3. Demande de coup : **POST /ai/games/play/{game_id}**
-  * Entrée : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board}
-  * Retour : {“token”:Token, “difficulty”: Difficulty, player : Player, “board”: Board (avec le coup joué)}
+  * Entrée : {“token”:String, “difficulty”: Difficulty, player : Player, “board”: Board}
+  * Retour : {“token”:String, “difficulty”: Difficulty, player : Player, “board”: Board (avec le coup joué)}
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
@@ -68,8 +68,8 @@ BOARD {
 
 
 4. Fin de partie gagnante : **POST /ai/games/end/{game_id}**
-  * Entrée : {“token”:Token, “winner” : Player, “code” : CodeEndGame}
-  * Retour : {“token” : Token,  “status”:  Status }
+  * Entrée : {“token”: String, “winner” : Player, “code” : CodeEndGame}
+  * Retour : {“token” : String,  “status”:  Status }
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
@@ -78,8 +78,8 @@ BOARD {
 
 ### Interface plateforme : IA -> Plateforme
 1. Requête de connexion : **POST /ai/subscribes/{ai_name}**
-  * Entrée : {“account_token” : Token}
-  * Retour : {“token”: Token}
+  * Entrée : {“account_token” : String}
+  * Retour : {“token”: String}
   * Erreur:
     * 401 -> error = “account_token invalide”
 
