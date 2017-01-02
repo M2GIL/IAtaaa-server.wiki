@@ -102,7 +102,6 @@ enum StatusResponse {
 	 OK, 
          ERROR, 
          INVALIDE_ARGUMENT, 
-         BAD_IP, 
          PLAYERS_NO_FOUND, 
          NAME_PLAYER_NOT_AVAILABLE, 
          NAME_GAME_NOT_AVAILABLE,
@@ -116,8 +115,7 @@ class Response<T> {
 
 class Player {
 	type : PlayerType;
-	name : String;
-	ip : String;
+	url : String;
 	port : Integer;
 	difficulty : Difficulty;
 }
@@ -140,10 +138,10 @@ Exemple d'entrée possible:
 {
 	"type":"IA",
 	"name":"ia2",
-	"ip":"127.0.0.1",
-	"port":8080,
+	"url":"http://localhost",
 	"difficulty":"MEDIUM"
 }
+Attention à ne pas mettre de slash à la fin de l'url !
 
 Exemple de retour possible: 
 {
