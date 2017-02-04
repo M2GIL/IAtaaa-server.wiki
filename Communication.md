@@ -13,11 +13,11 @@ enum Player {
   "DRAW" // aucun des joueurs
 }
 enum Cases {
-  EMPTY,         // '\0'
-  BLACK_PAWN,    // '\1'
-  BLACK_DRAUGHT, // '\2'
-  WHITE_PAWN,    // '\3'
-  WHITE_DRAUGHT; // '\4'
+  EMPTY,         // '0'
+  BLACK_PAWN,    // '1'
+  BLACK_DRAUGHT, // '2'
+  WHITE_PAWN,    // '3'
+  WHITE_DRAUGHT; // '4'
 }
 enum Difficulty {
   "EASY",
@@ -29,19 +29,15 @@ enum CodeEndGame {
   "SURRENDER",
   "CLASSICAL"
 }
-enum STATUS {
+enum Status {
   "BUSY",
   "AVAILABLE"
-}
-BOARD {
-  char[50]
-  (http://www.ffjd.fr/images/notation/vueblancs.gif) avec pour code l'enum cases de tableau.
 }
 ```
 
 ### Interface IA : Plateforme -> IA
-1. Requête de status : **POST /ai/status**
-  * Entrée : {“token”: String}
+1. Requête de status : **GET /ai/status**
+  * Paramètre : token: String
   * Retour : {“token”: String, “status”:  Status }
   * Erreur :
     * 401 -> error = “invalid token”
@@ -49,26 +45,26 @@ BOARD {
   * Objectif : Demande de l'état d'une IA  
 
 
-2. Début de partie : **POST /ai/games/start/**
-  * Entrée : {“token”:String, “difficulty”: Difficulty, player : Player}
-  * Retour : {“token”: String, “status”:  Status, "game_id": String (Token de partie)  }
+2. Début de partie : **GET /ai/games/start**
+  * Paramètres : token: String, difficulty: Difficulty, player : Player
+  * Retour : token: String, status:  Status, game_id: String (Token de partie) 
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Prévenir les IA qu’une partie va commencer les concernant.
 
 
-3. Demande de coup : **POST /ai/games/play/{game_id}**
-  * Entrée : {“token”:String, “difficulty”: Difficulty, player : Player, “board”: Board}
-  * Retour : {“token”:String, “difficulty”: Difficulty, player : Player, “board”: Board (avec le coup joué)}
+3. Demande de coup : **GET /ai/games/play/{game_id}**
+  * Paramètres : token: String, difficulty: Difficulty, player : Player, board: Board
+  * Retour : {“token”:String, “difficulty”: Difficulty, player : Player, “board”: String (avec le coup joué)}
   * Erreur :
     * 401 -> error = “token invalide”
     * 400 -> error = “invalid argument”
   * Objectif : Demande de jouer un coup sur un plateau donnée sur une partie.
 
 
-4. Fin de partie gagnante : **POST /ai/games/end/{game_id}**
-  * Entrée : {“token”: String, “winner” : Player, “code” : CodeEndGame}
+4. Fin de partie gagnante : **GET /ai/games/end/{game_id}**
+  * Paramètres : token: String, winner : Player, code : CodeEndGame
   * Retour : {“token” : String,  “status”:  Status }
   * Erreur :
     * 401 -> error = “token invalide”
@@ -76,24 +72,15 @@ BOARD {
   * Objectif: Annoncer la fin de partie avec code explicatif pour gérer les parties avortées et les parties standards.
 
 
-### Interface plateforme : IA -> Plateforme
-1. Requête de connexion : **POST /ai/subscribes/{ai_name}**
-  * Entrée : {“account_token” : String}
-  * Retour : {“token”: String}
-  * Erreur:
-    * 401 -> error = “account_token invalide”
-
-2. Requête de status : POST /status
-  * Entrée :
-  * Retour : {“status”:  Status }
-  * Erreur :
-
-
 ## Communication avec la couche présentation
-La communication avec la couche présentation se fera à l'aide de Web Socket et REST.
+La communication entre le back et le front se fera par l'intermédiaire de Web Socket et de requête HTTP.
 
 ### Classes
 ```
+Board {
+  char[50]
+}
+
 enum PlayerType {
 	IA, HUMAN;
 }
@@ -115,8 +102,9 @@ class Response<T> {
 
 class Player {
 	type : PlayerType;
+        name : String
+        token : String
 	url : String;
-	port : Integer;
 	difficulty : Difficulty;
 }
 
@@ -128,7 +116,7 @@ class Game {
 ```
 
 ### Interface plateforme : Frontend -> Plateforme
-1 . Inscrire un joueur : **POST api/player**
+1 . Inscrire un joueur : **POST api/players**
   * Entrée : {“player” : Player}
   * Retour : Response<String> : Renvoit le token du joueur.
   * Erreur:
@@ -138,10 +126,9 @@ Exemple d'entrée possible:
 {
 	"type":"IA",
 	"name":"ia2",
-	"url":"http://localhost",
+	"url":"http://localhost:9999",
 	"difficulty":"MEDIUM"
 }
-Attention à ne pas mettre de slash à la fin de l'url !
 
 Exemple de retour possible: 
 {
@@ -149,24 +136,50 @@ Exemple de retour possible:
   "status": "OK"
 }
 ```
-2 . Retourne la liste des noms des joueurs : **GET api/players**
+2 . Retourne la liste des joueurs : **GET api/players**
   * Entrée : Aucune
-  * Retour : Response<List<String>>
+  * Retour : Response<List<Player>>
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 ```
 Exemple de retour possible: 
 {
   "content": [
-    "ia1",
-    "ia2"
+    {
+	"type":"IA",
+	"name":"ia2",
+        "token":"TUNMJPTTODCTJKRCBEJZ",
+	"url":"http://localhost:9999",
+	"difficulty":"MEDIUM"
+    }
   ],
   "status": "OK"
 }
 ```
-3 . Créer une partie : **POST api/game**
+
+3 . Inscrire un joueur : **POST api/players/{name}**
+  * Entrée : name : Le nom du joueur recherché.
+  * Retour : Response<Player> : Renvoit le token du joueur.
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
+```
+Exemple de retour possible: 
+{
+  "content": 
+    {
+	"type":"IA",
+	"name":"ia2",
+        "token":"TUNMJPTTODCTJKRCBEJZ",
+	"url":"http://localhost:9999",
+	"difficulty":"MEDIUM"
+    },
+  "status": "OK"
+}
+```
+
+4 . Créer une partie : **POST api/game**
   * Entrée : {“game” : Game}
-  * Retour : Response<List<String>> : Retourne game si la partie est bien créé.
+  * Retour : Response<Game>
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 ```
@@ -192,14 +205,20 @@ Exemple de retour possible:
   "status": "BUSY_IA"
 }
 ```
-4 . Retourne le nom de toutes les parties : **GET api/games**
+5 . Retourne le nom de toutes les parties : **GET api/games**
   * Entrée : Aucune
   * Retour : Response<Set<String>> 
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
 
-5 . Retourne le plateau d'une partie : **GET api/game/{gameID}**
-  * Entrée : gameID : String
-  * Retour : board : Response<Board>
+6 . Retourne le plateau d'une partie : **GET api/game/{name}**
+  * Entrée : name : String
+  * Retour : Response<Board>
+  * Erreur:
+    * 400 -> Si StatusResponse n'est pas OK.
+
+7 . Supprime une partie : **DELETE api/game/{name}**
+  * Entrée : name : String
+  * Retour : 204
   * Erreur:
     * 400 -> Si StatusResponse n'est pas OK.
