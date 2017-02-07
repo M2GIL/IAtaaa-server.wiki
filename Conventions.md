@@ -23,4 +23,4 @@ git checkout -b feature/nom_de_ta_feature # Permet de créer la branche feature/
 
 ## Contact
 
-Si tu as une question, n'hésite pas à contacter @yoannfleurydev.
+Si tu as une question, n'hésite pas à contacter [@yoannfleurydev](https://github.com/yoannfleurydev)
