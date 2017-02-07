@@ -2,7 +2,7 @@
 
 ## Messages de commit 
 
-Utilisation des messages de commit [AngularJs](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#commit).
+Utilisation des messages de commit [Angular](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#commit).
 
 ## Pull Request
 
