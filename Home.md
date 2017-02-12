@@ -1,12 +1,13 @@
 # IAtaaa-Server
 
-IAtaaa-Server est un projet du Master GIL de l'Université de Rouen pour l'UE Intelligence Artificielle.
+IAtaaa-Server is a project done by students in master's degree at the university of Rouen for the subject "Artificial Intelligence"
 
-## Contributeurs
+## Contributors
 
-* Pierre-Luc Blot
-* Axelle Boucher
 * Yoann Fleury
-* Anthony Godin
 * Yohann Henry
-* Clément Poinsot
+* Axelle Boucher
+* Anthony Godin
+* Thomas Capet
+* Ridhoini Aboubacari
+* Pierre-Luc Blot
