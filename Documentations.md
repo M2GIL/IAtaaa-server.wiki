@@ -1,6 +1,6 @@
 # Communication
 The communication between this system and artificial intelligence services is done in HTTP with JSON. <br/>
-This documents explain structure and functioning of this projet.
+This document explains structures and the purpose of this projet.
 
 
 ## Iataaa-server Web Service Specification
